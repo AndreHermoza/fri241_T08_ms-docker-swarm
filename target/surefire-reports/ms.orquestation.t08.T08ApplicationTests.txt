@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: ms.orquestation.t08.T08ApplicationTests
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.130 s -- in ms.orquestation.t08.T08ApplicationTests
