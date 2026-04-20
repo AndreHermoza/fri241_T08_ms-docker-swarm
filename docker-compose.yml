@@ -23,7 +23,7 @@ services:
     container_name: spring-backend
     restart: always
     ports:
-      - "8080:8080"
+      - "8080:8080" # Tu frontend buscará el backend aquí
     environment:
       - DB_HOST=mysql-db
       - DB_NAME=usuarios
@@ -35,9 +35,19 @@ services:
       mysql-master:
         condition: service_healthy
 
+  angular-frontend:
+      image: josemariavalenzuela/angular-front-t08:1.0
+      container_name: angular-frontend
+      ports:
+        - "4200:80" # Mapea el puerto 80 del contenedor (Nginx) al 4200 de tu PC
+      networks:
+        - spring-network
+      depends_on:
+        - spring-backend
+
 networks:
   spring-network:
-    driver: bridge
+      driver: bridge
 
 volumes:
   mysql-data:
