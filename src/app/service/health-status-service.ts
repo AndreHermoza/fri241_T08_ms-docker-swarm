@@ -19,7 +19,7 @@ export class HealthStatusService {
   statusData = signal<SystemResponse | null>(null);
 
   getHealth() {
-    return this.http.get<SystemResponse>(`localhost:8080/actuator/health`);
+    return this.http.get<SystemResponse>(`localhost:8080/api/user/health`);
   }
 
   getStatus() {
