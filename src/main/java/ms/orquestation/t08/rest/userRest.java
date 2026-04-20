@@ -7,6 +7,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 @RestController
@@ -48,6 +49,14 @@ public class userRest {
                 "message", "Servicio Operacional", // Esto aparecerá en el cuadro azul
                 "version", "v1.0.8-stable",        // Esto aparecerá en el cuadro gris (font-mono)
                 "timestamp", LocalDateTime.now().toString()
+        ));
+    }
+
+    @GetMapping("/health")
+    public Mono<Map<String, Object>> getHealth() {
+        return Mono.just(Map.of(
+                "status", "UP",
+                "timestamp", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
         ));
     }
 
