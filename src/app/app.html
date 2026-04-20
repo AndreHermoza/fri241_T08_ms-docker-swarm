@@ -1,0 +1,23 @@
+<nav class="bg-slate-900 border-b border-slate-800 p-4">
+  <div class="max-w-7xl mx-auto flex gap-6 justify-center">
+    <a routerLink="/health" 
+       routerLinkActive="text-blue-400 border-b-2 border-blue-400" 
+       class="text-slate-400 hover:text-white transition-colors pb-1 font-medium">
+       Health Check
+    </a>
+    <a routerLink="/status" 
+       routerLinkActive="text-blue-400 border-b-2 border-blue-400" 
+       class="text-slate-400 hover:text-white transition-colors pb-1 font-medium">
+       System Status
+    </a>
+    <a routerLink="/users" 
+      routerLinkActive="text-blue-400 border-b-2 border-blue-400" 
+      class="text-slate-400 hover:text-white transition-colors pb-1 font-medium">
+      Usuarios
+    </a>
+  </div>
+</nav>
+
+<main class="bg-slate-950 min-h-screen">
+  <router-outlet></router-outlet>
+</main>

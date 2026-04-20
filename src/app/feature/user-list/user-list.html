@@ -1,0 +1,90 @@
+<div class="max-w-6xl mx-auto p-6">
+  
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-white flex items-center gap-3">
+      <span class="h-8 w-2 bg-blue-500 rounded-full"></span>
+      Gestión de Usuarios
+    </h1>
+    @if (!showForm()) {
+      <button (click)="openForm()" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-2xl font-bold transition-all shadow-lg shadow-blue-900/20 animate-in fade-in zoom-in duration-300">
+        Nuevo Usuario
+      </button>
+    }
+  </div>
+
+  @if (showForm()) {
+    <div class="mb-10 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl animate-in slide-in-from-top-4 duration-500">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold text-white">{{ isEditing() ? 'Editar Usuario' : 'Nuevo Registro' }}</h2>
+        <button (click)="closeForm()" class="text-slate-500 hover:text-white transition-colors">✕</button>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label class="text-xs text-slate-500 ml-2 uppercase font-bold">Nombre</label>
+          <input [(ngModel)]="selectedUser().name" class="w-full bg-slate-950 border border-slate-800 text-white p-3 rounded-xl focus:border-blue-500 outline-none transition-all">
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs text-slate-500 ml-2 uppercase font-bold">Apellidos</label>
+          <input [(ngModel)]="selectedUser().last_names" class="w-full bg-slate-950 border border-slate-800 text-white p-3 rounded-xl focus:border-blue-500 outline-none transition-all">
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs text-slate-500 ml-2 uppercase font-bold">Email</label>
+          <input [(ngModel)]="selectedUser().email" class="w-full bg-slate-950 border border-slate-800 text-white p-3 rounded-xl focus:border-blue-500 outline-none transition-all">
+        </div>
+        @if (!isEditing()) {
+          <div class="space-y-1">
+            <label class="text-xs text-slate-500 ml-2 uppercase font-bold">Password</label>
+            <input type="password" [(ngModel)]="selectedUser().password" class="w-full bg-slate-950 border border-slate-800 text-white p-3 rounded-xl focus:border-blue-500 outline-none transition-all">
+          </div>
+        }
+      </div>
+
+      <div class="flex gap-3 mt-8">
+        <button (click)="save()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-blue-900/20">
+          {{ isEditing() ? 'Actualizar Datos' : 'Guardar Usuario' }}
+        </button>
+        <button (click)="closeForm()" class="px-8 bg-slate-800 text-slate-300 font-medium rounded-xl hover:bg-slate-700 transition-all">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="flex flex-col items-center justify-center py-20">
+      <div class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+      <p class="text-slate-400">Sincronizando con la base de datos...</p>
+    </div>
+  } @else if (error()) {
+    <div class="bg-red-900/20 border border-red-800 p-4 rounded-2xl text-red-400 text-center">
+      {{ error() }}
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      @for (user of users(); track user.id) {
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl hover:border-blue-500/50 transition-colors group">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="h-12 w-12 bg-slate-800 rounded-2xl flex items-center justify-center text-blue-400 font-bold text-xl group-hover:bg-blue-500 group-hover:text-white transition-all shadow-inner">
+              {{ user.name.charAt(0) }}
+            </div>
+            <div class="overflow-hidden">
+              <h3 class="text-white font-bold text-lg truncate">{{ user.name }} {{ user.last_names }}</h3>
+              <p class="text-slate-400 text-sm truncate">{{ user.email }}</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-2 mt-6">
+            <button (click)="openForm(user)" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded-xl text-sm font-medium transition-colors border border-slate-700">
+              Editar
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-span-full py-20 text-center border-2 border-dashed border-slate-800 rounded-3xl">
+          <p class="text-slate-500 font-medium">No se encontraron usuarios registrados.</p>
+        </div>
+      }
+    </div>
+  }
+</div>
