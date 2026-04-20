@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: t08
+
+  r2dbc:
+    url: r2dbc:mysql://${DB_HOST:mysql-db}:${DB_PORT:3306}/${DB_NAME:usuarios}?tlsMode=disabled
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root}
+    pool:
+      initial-size: 5
+      max-size: 20
