@@ -37,4 +37,15 @@ public class userRest {
         user.setId(id);
         return UserService.updateUser(user);
     }
+
+    @GetMapping("/status")
+    public Mono<Map<String, Object>> getStatus() {
+        return Mono.just(Map.of(
+                "status", "UP",
+                "message", "Servicio Operacional", // Esto aparecerá en el cuadro azul
+                "version", "v1.0.8-stable",        // Esto aparecerá en el cuadro gris (font-mono)
+                "timestamp", LocalDateTime.now().toString()
+        ));
+    }
+
 }
