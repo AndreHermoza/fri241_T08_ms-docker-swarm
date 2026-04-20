@@ -30,7 +30,9 @@ services:
       - DB_USER=root
       - DB_PASS=root
     networks:
-      - spring-network
+      spring-network:
+        aliases:
+          - backend
     depends_on:
       mysql-master:
         condition: service_healthy
