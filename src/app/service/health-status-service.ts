@@ -19,7 +19,7 @@ export class HealthStatusService {
   statusData = signal<SystemResponse | null>(null);
 
   getHealth() {
-    return this.http.get<SystemResponse>(`${this.baseUrl}/health`);
+    return this.http.get<SystemResponse>(`${this.baseUrl}/actuator/health`);
   }
 
   getStatus() {
