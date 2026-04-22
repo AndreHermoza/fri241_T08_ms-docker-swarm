@@ -16,12 +16,12 @@ RUN apk add --no-cache curl
 COPY --from=builder /app/target/*.jar app.jar
 
 # 3. Implementación del HEALTHCHECK
-# Verifica cada 30 segundos si el endpoint /actuator/health responde 200 OK.
+# Verifica cada 30 segundos si el endpoint /health responde 200 OK.
 # --interval: cada cuánto se ejecuta.
 # --timeout: cuánto espera la respuesta.
 # --retries: intentos antes de marcar como "unhealthy".
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
-  CMD curl -f http://localhost:8080/actuator/health || exit 1
+  CMD curl -f http://localhost:8080/api/user/health || exit 1
 
 # 4. Ejecución de la aplicación
 ENTRYPOINT ["java", "-jar", "app.jar"]
