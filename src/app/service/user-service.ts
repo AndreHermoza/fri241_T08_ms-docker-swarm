@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class UserService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = '/api/user'; 
+  private readonly apiUrl = 'http://localhost:8080/api/user'; 
 
   findAll(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl);
