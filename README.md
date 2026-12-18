@@ -1,8 +1,8 @@
-# Microservicio de Orquestación (T08) 🚀
+# Microservicio reactivo orquestado con Docker Swarm
 
 Este proyecto es un microservicio reactivo desarrollado con **Spring Boot**, diseñado para la gestión de usuarios. Forma parte de una arquitectura que incluye un frontend en **Angular** y una base de datos **MySQL**, todo orquestado mediante **Docker**.
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 - **Java 17**
 - **Spring Boot 4.0.5** (WebFlux - Programación Reactiva)
@@ -11,7 +11,7 @@ Este proyecto es un microservicio reactivo desarrollado con **Spring Boot**, dis
 - **Project Lombok**
 - **Docker & Docker Compose**
 
-## 📋 Requisitos Previos
+## Requisitos Previos
 
 Asegúrate de tener instalado lo siguiente:
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
@@ -20,10 +20,9 @@ Asegúrate de tener instalado lo siguiente:
 
 ---
 
-## 🚀 Cómo Ejecutar el Proyecto
+## Cómo Ejecutar el Proyecto
 
-### Opción 1: Usando Docker Compose (Recomendado) 🐳
-
+### Opción 1: Usando Docker Compose (Recomendado)
 Esta es la forma más sencilla de levantar todo el ecosistema (Backend, Frontend y DB).
 
 1. Abre una terminal en la raíz del proyecto.
@@ -37,8 +36,7 @@ Esta es la forma más sencilla de levantar todo el ecosistema (Backend, Frontend
    - **Frontend**: [http://localhost:4200](http://localhost:4200)
    - **MySQL**: Puerto `3306` (interno del contenedor)
 
-### Opción 2: Ejecución Manual (Local) 💻
-
+### Opción 2: Ejecución Manual (Local)
 Si prefieres ejecutar solo el backend localmente, sigue estos pasos:
 
 1. **Base de Datos**: Debes tener una instancia de MySQL corriendo con la base de datos `usuarios` y un usuario `root` con contraseña `root` (o configurar variables de entorno en `application.yaml`).
@@ -53,10 +51,33 @@ Si prefieres ejecutar solo el backend localmente, sigue estos pasos:
 
 ---
 
-## 🧪 Cómo Probar el Proyecto
+### Opción 3: Despliegue en Docker Swarm
 
-### Endpoints de la API 🔌
+`docker-stack.yml` despliega el mismo sistema en un clúster Swarm con prácticas de alta disponibilidad:
 
+| Característica | Configuración | Para qué sirve |
+|---|---|---|
+| Réplicas | `spring-backend`: 2 | Si un contenedor cae, el otro sigue atendiendo |
+| Actualización progresiva | `parallelism: 1`, `delay: 10s` | Actualiza una réplica a la vez, sin cortar el servicio |
+| Reinicio automático | `restart_policy: on-failure` | Swarm levanta de nuevo los contenedores que fallan |
+| Healthcheck | `mysqladmin ping` cada 10 s | Detecta si la base de datos dejó de responder |
+| Red overlay | `spring-stack-network` | Comunicación entre servicios a través de los nodos del clúster |
+
+```bash
+docker swarm init
+docker build -t spring-backend:latest .
+docker stack deploy -c docker-stack.yml t08
+docker service ls                                  # estado y réplicas
+docker service scale t08_spring-backend=3          # escalar horizontalmente
+docker service logs -f t08_spring-backend          # logs agregados de todas las réplicas
+docker stack rm t08                                # eliminar el stack
+```
+
+> Las credenciales `root/root` de MySQL son solo para el entorno local de práctica. En producción se usarían Docker Secrets.
+
+## Cómo Probar el Proyecto
+
+### Endpoints de la API
 La API base es `http://localhost:8080/api/user`. Aquí tienes los principales endpoints:
 
 | Método | Endpoint | Descripción |
@@ -78,13 +99,13 @@ La API base es `http://localhost:8080/api/user`. Aquí tienes los principales en
 }
 ```
 
-### Monitoreo y Salud (Spring Actuator) 📊
+### Monitoreo y Salud (Spring Actuator)
 El proyecto incluye Spring Actuator para monitorear la salud de la aplicación:
 - **Estado de Salud**: [http://localhost:8080/api/user/health](http://localhost:8080/actuator/health)
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 - `src/main/java`: Código fuente de la aplicación (Modelos, Servicios, Controladores).
 - `src/main/resources`: Configuración (`application.yaml`).
@@ -94,8 +115,6 @@ El proyecto incluye Spring Actuator para monitorear la salud de la aplicación:
 
 ---
 
-## 🤝 Contribución
-Para reportar fallos o sugerir mejoras, por favor abre un *Issue* o envía un *Pull Request*.
+## Autores
 
----
-Desarrollado  por 🔥 **Andre Hermoza, Josemaria Valenzuela y Eduardo Azaldegui** 🔥
+Proyecto en equipo: Andre Hermoza, Josemaria Valenzuela y Eduardo Azaldegui.
